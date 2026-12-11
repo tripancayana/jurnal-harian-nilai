@@ -1,5 +1,5 @@
 <!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
-<title>Jurnal Harian &amp; Nilai v1.72</title>
+<title>Jurnal Harian &amp; Nilai v1.73</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans+Condensed:wght@500;600&family=IBM+Plex+Sans:wght@400;500;600&display=swap">
 <style>
@@ -283,7 +283,7 @@ fieldset[disabled]{opacity:.55}
   <div class="open-field"><label for="openingNip">NIP <span style="font-weight:400;color:#64748b">(opsional)</span></label><input id="openingNip" name="nip" type="text" inputmode="numeric" autocomplete="off" placeholder="Masukkan NIP jika ada"></div>
   <div class="open-error" id="openingError" role="alert"></div>
   <button class="open-start" type="submit">Mulai Menggunakan Aplikasi</button>
-  <div class="open-foot"><span>Developed by: Tri Pancayana</span><span>v1.72</span></div>
+  <div class="open-foot"><span>Developed by: Tri Pancayana &middot; &copy; 2026 Seluruh hak dilindungi</span><span>v1.73</span></div>
  </form>
 </section>
 <script>
@@ -417,12 +417,12 @@ function dataCount(){var c=0,m=0;try{var o=JSON.parse(localStorage.getItem('nila
 <div class="wrap" id="app">
   <div class="empty">Memuat data kelas…</div>
 </div>
-<footer class="dev" id="dev" aria-label="Informasi aplikasi"><span>Developed by: <b>Tri Pancayana</b></span><span class="ver" id="devVer">v1.72</span><button class="tema" id="bRef" type="button" title="Muat ulang data terbaru dari akun" aria-label="Segarkan data">⟳ <span class="tl">Segarkan data</span></button><button class="tema" id="bKeluar" type="button" title="Keluar dan kembali ke halaman pembuka" aria-label="Keluar">⎋ <span class="tl">Keluar</span></button><button class="tema" id="bTema" type="button"></button></footer>
+<footer class="dev" id="dev" aria-label="Informasi aplikasi"><span>Developed by: <b>Tri Pancayana</b> · &copy; 2026</span><span class="ver" id="devVer">v1.73</span><button class="tema" id="bRef" type="button" title="Muat ulang data terbaru dari akun" aria-label="Segarkan data">⟳ <span class="tl">Segarkan data</span></button><button class="tema" id="bKeluar" type="button" title="Keluar dan kembali ke halaman pembuka" aria-label="Keluar">⎋ <span class="tl">Keluar</span></button><button class="tema" id="bTema" type="button"></button></footer>
 
 <script>
 (function(){
 "use strict";
-var APP_VER="1.72", APP_TGL="2026-12-12", COL="kelas", LS_KEY="nilai-hadir-kelas-v2", LS_CUR="nilai-hadir-kelas-cur", LS_BR="nilai-hadir-brand";
+var APP_VER="1.73", APP_TGL="2026-12-12", COL="kelas", LS_KEY="nilai-hadir-kelas-v2", LS_CUR="nilai-hadir-kelas-cur", LS_BR="nilai-hadir-brand";
 var STAT_ORDER=["","H","S","I","A"], LS_SB="nilai-hadir-sidehide",LS_TM="nilai-hadir-tema",tema="auto",temaHost=null, sideHide=false, LS_MV="nilai-hadir-move", attMove="bawah";
 var BR={label:"Buku nilai dan hadir",title:"Program Keahlian DPIB",guru:"",nip:"",ttd:"",ttdMap:{},ttds:{}}, brandTimer=null, brandDirty=false, brandSeq=0;
 var S=null, classes={}, curId=null, db=null, dirty=false, saveTimer=null, pending=null, status={t:"Memuat…",c:""}, tab="hadir", menuOpen=false, addForm=false, nf={kelas:"",mapel:"",copy:""}, armed=null, usingLocal=false, taskForm=false, tf={n:"",j:"LKPD",a:"",b:"",u:true,err:""}, tpOpen=false;
