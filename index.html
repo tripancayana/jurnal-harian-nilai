@@ -1,14 +1,90 @@
 <!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style>
 <!-- MULAI KODE SINKRONISASI CLOUD SUPABASE -->
-<script src="https://jsdelivr.net"></script>
 <script>
 (function() {
-  const SUPABASE_URL = 'https://' + 'djrtgqtzlzojocxpinlm' + '.supabase.co';
-  const SUPABASE_KEY = 'sb_publishable_MGuLUrUGIWfrt0JYc9fYmg_oOap1aiX';
-  const sb = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
-  const SUPABASE_KEY = 'sb_publishable_MGuLUrUGIWfrt0JYc9fYmg_oOap1aiX';
-  const sb = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
+  const s = document.createElement('script');
+  s.src = 'https://cdn.' + 'jsdelivr.net/npm/' + '@supabase/supabase-js@2';
+  s.onload = function() {
+    const SUPABASE_URL = 'https://' + 'djrtgqtzlzojocxpinlm' + '.supabase.co';
+    const SUPABASE_KEY = 'sb_publishable_MGuLUrUGIWfrt0JYc9fYmg_oOap1aiX';
+    const sb = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
 
+    function getUserKey() {
+      try {
+        const brand = JSON.parse(localStorage.getItem('nilai-hadir-brand') || '{}');
+        const nama = (brand.guru || '').trim().toLowerCase();
+        return nama ? nama.replace(/[^a-z0-9]/g, '-') : 'tri-pancayana';
+      } catch (e) {
+        return 'tri-pancayana';
+      }
+    }
+
+    const timers = {};
+    function pushToCloud(key, val) {
+      if (!key || key.startsWith('sb-')) return;
+      clearTimeout(timers[key]);
+      timers[key] = setTimeout(async () => {
+        await sb.from('cloud_storage').upsert({
+          user_key: getUserKey(),
+          storage_key: key,
+          storage_value: val,
+          updated_at: new Date().toISOString()
+        });
+      }, 1000);
+    }
+
+    const origSetItem = localStorage.setItem.bind(localStorage);
+    const origRemoveItem = localStorage.removeItem.bind(localStorage);
+    let isPulling = false;
+
+    localStorage.setItem = function(key, val) {
+      origSetItem(key, val);
+      if (!isPulling) pushToCloud(key, String(val));
+    };
+
+    localStorage.removeItem = function(key) {
+      origRemoveItem(key);
+      if (!isPulling) {
+        sb.from('cloud_storage').delete().match({ user_key: getUserKey(), storage_key: key });
+      }
+    };
+
+    async function pullFromCloud(reloadAfter) {
+      const { data, error } = await sb
+        .from('cloud_storage')
+        .select('storage_key, storage_value')
+        .eq('user_key', getUserKey());
+
+      if (!error && data && data.length > 0) {
+        isPulling = true;
+        let changed = false;
+        data.forEach(row => {
+          if (localStorage.getItem(row.storage_key) !== row.storage_value) {
+            origSetItem(row.storage_key, row.storage_value);
+            changed = true;
+          }
+        });
+        isPulling = false;
+        if (changed && reloadAfter) location.reload();
+      } else if (!error && (!data || data.length === 0)) {
+        for (let i = 0; i < localStorage.length; i++) {
+          const k = localStorage.key(i);
+          if (k && !k.startsWith('sb-')) pushToCloud(k, localStorage.getItem(k));
+        }
+      }
+    }
+
+    pullFromCloud(true);
+    document.addEventListener('click', (e) => {
+      if (e.target && e.target.textContent && e.target.textContent.includes('Segarkan data')) {
+        pullFromCloud(true);
+      }
+    });
+  };
+  document.head.appendChild(s);
+})();
+</script>
+<!-- AKHIR KODE SINKRONISASI CLOUD SUPABASE -->
   function getUserKey() {
     try {
       const brand = JSON.parse(localStorage.getItem('nilai-hadir-brand') || '{}');
